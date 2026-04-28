@@ -1,0 +1,52 @@
+syntax = "proto3";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+option csharp_namespace = "GrpcService";
+
+package greet;
+
+
+service Greeter {
+  rpc GetById (GetByIdRequest) returns (GetByIdResponce);
+  rpc AddItem (AddItemRequest) returns (AddItemResponce);
+  rpc UpdatePrice (UpdatePriceRequest) returns (google.protobuf.Empty);
+  rpc GetFiltered (GetFilteredRequest) returns (GetFilteredResponce);
+}
+
+message GetByIdRequest {
+  string id = 1;
+}
+message GetByIdResponce {
+  string name = 2;
+  double price = 3;
+  double weight = 4;
+  int32 warehouse_id = 5;
+  int32 product_type = 6;
+}
+message AddItemRequest {
+  string name = 2;
+  double price = 3;
+  double weight = 4;
+  int32 warehouse_id = 5;
+  int32 product_type = 6;
+}
+message AddItemResponce {
+  string id = 1;
+}
+message UpdatePriceRequest {
+  string id = 1;
+  double price = 2;
+}
+message GetFilteredRequest{
+  int32 page_size = 1;
+  int32 page = 2;
+  int32 warehouse_id = 3;
+  int64 from_ticks = 4;
+  int64 to_ticks = 5;
+  int32 product_type = 6;
+}
+message GetFilteredResponce {
+  repeated AddItemRequest items = 1;
+}
+
